@@ -451,17 +451,15 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
 <input id="j-email" name="email" type="email" autocomplete="email" style="width: 100%; min-height: 52px; padding: 12px 14px; border: 1.5px solid #8A8170; border-radius: 12px; font-family: inherit; font-size: 17px; color: #031935; background: #FFFFFF">
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 16px">
-<div style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
-<label for="j-cert" style="font-weight: 600; font-size: 16px">Are you certified?</label>
-<select id="j-cert" name="cert" style="width: 100%; min-height: 52px; padding: 12px 14px; border: 1.5px solid #8A8170; border-radius: 12px; font-family: inherit; font-size: 17px; color: #031935; background: #FFFFFF">
-<option>Yes, PCA</option>
-<option>Yes, HHA</option>
-<option>Yes, both PCA and HHA</option>
-<option>Yes, RN license</option>
-<option>Yes, LPN license</option>
-<option>Not yet</option>
-</select>
-</div>
+<fieldset style="flex: 1 1 200px; min-width: 0; margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 6px">
+<legend style="font-weight: 600; font-size: 16px">Are you certified?</legend>
+<span style="font-size: 15px; color: #4B5466">Check all that apply:</span>
+<label style="display: flex; align-items: center; gap: 10px; font-size: 16px; color: #031935; cursor: pointer"><input type="checkbox" name="cert" value="PCA" style="flex: none; width: 20px; height: 20px; accent-color: #031935">PCA</label>
+<label style="display: flex; align-items: center; gap: 10px; font-size: 16px; color: #031935; cursor: pointer"><input type="checkbox" name="cert" value="HHA" style="flex: none; width: 20px; height: 20px; accent-color: #031935">HHA</label>
+<label style="display: flex; align-items: center; gap: 10px; font-size: 16px; color: #031935; cursor: pointer"><input type="checkbox" name="cert" value="RN license" style="flex: none; width: 20px; height: 20px; accent-color: #031935">RN license</label>
+<label style="display: flex; align-items: center; gap: 10px; font-size: 16px; color: #031935; cursor: pointer"><input type="checkbox" name="cert" value="LPN license" style="flex: none; width: 20px; height: 20px; accent-color: #031935">LPN license</label>
+<label style="display: flex; align-items: center; gap: 10px; font-size: 16px; color: #031935; cursor: pointer"><input type="checkbox" name="cert" value="Not yet certified" style="flex: none; width: 20px; height: 20px; accent-color: #031935">Not yet certified</label>
+</fieldset>
 <div style="flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 6px">
 <label for="j-source" style="font-weight: 600; font-size: 16px">How did you hear about us?</label>
 <select id="j-source" name="source" style="width: 100%; min-height: 52px; padding: 12px 14px; border: 1.5px solid #8A8170; border-radius: 12px; font-family: inherit; font-size: 17px; color: #031935; background: #FFFFFF">
@@ -545,6 +543,9 @@ var WEB3FORMS_ACCESS_KEY = "0f238458-c22d-4eb0-bb18-4fc2abe1a053";
       };
 
       var data = new FormData(form);
+      if (which === 'job') {
+        data.set('cert', data.getAll('cert').join(', ') || 'None selected');
+      }
       data.set('access_key', WEB3FORMS_ACCESS_KEY);
       data.set('subject', 'New website submission: ' + (NAMES[which] || which));
       data.set('form', NAMES[which] || which);
