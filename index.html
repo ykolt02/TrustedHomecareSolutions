@@ -472,8 +472,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
 
 <script>
 /* Web3Forms configuration */
-var FORM_ENDPOINT = "https://api.web3forms.com/submit";
-var WEB3FORMS_ACCESS_KEY = "0f238458-c22d-4eb0-bb18-4fc2abe1a053";
+var FORM_ENDPOINT = "/api/web3forms";
 
 (function () {
   var state = { menu: null, modal: null, mainSent: false, careSent: false, jobSent: false };
@@ -532,7 +531,6 @@ var WEB3FORMS_ACCESS_KEY = "0f238458-c22d-4eb0-bb18-4fc2abe1a053";
       if (which === 'job') {
         data.set('cert', data.getAll('cert').join(', ') || 'None selected');
       }
-      data.set('access_key', WEB3FORMS_ACCESS_KEY);
       data.set('subject', 'New website submission: ' + (NAMES[which] || which));
       data.set('form', NAMES[which] || which);
 
@@ -545,7 +543,8 @@ var WEB3FORMS_ACCESS_KEY = "0f238458-c22d-4eb0-bb18-4fc2abe1a053";
 
       fetch(FORM_ENDPOINT, {
         method: 'POST',
-        body: data
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(data.entries()))
       })
         .then(function (response) {
           return response.json().then(function (result) {
