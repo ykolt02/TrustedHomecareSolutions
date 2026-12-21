@@ -473,6 +473,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
 <script>
 /* Web3Forms configuration */
 var FORM_ENDPOINT = "/api/web3forms";
+var WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 
 (function () {
   var state = { menu: null, modal: null, mainSent: false, careSent: false, jobSent: false };
@@ -541,11 +542,22 @@ var FORM_ENDPOINT = "/api/web3forms";
         btn.textContent = 'Sending…';
       }
 
-      fetch(FORM_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(Object.fromEntries(data.entries()))
-      })
+      fetch(FORM_ENDPOINT, { cache: 'no-store' })
+        .then(function (response) {
+          return response.json().then(function (result) {
+            if (!response.ok || !result.access_key) {
+              throw new Error(result.message || 'Form service is unavailable');
+            }
+
+            var payload = Object.fromEntries(data.entries());
+            payload.access_key = result.access_key;
+            return fetch(WEB3FORMS_ENDPOINT, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+              body: new URLSearchParams(payload)
+            });
+          });
+        })
         .then(function (response) {
           return response.json().then(function (result) {
             if (!response.ok || !result.success) {
